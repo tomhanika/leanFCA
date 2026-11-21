@@ -22,6 +22,10 @@ the nonempty `⋂`-irreducible closed sets can be distributed over `ι` partitio
 For the closure system of the vertices and edges of a graph this specialises to proper edge
 colourings: partitions into closed sets are matchings.
 
+For finite contexts the characterisation by partitions is due to Hirth, who also bounds the
+nominal scaling dimension from below by the largest number of irreducible extents containing a
+common object and from above by the largest number of irreducible extents meeting a given one.
+
 ## Main definitions
 
 * `FCA.ClosureSubsystem.IsNominal`: the closure system consists of `univ`, `∅` and the blocks of
@@ -57,6 +61,7 @@ colourings: partitions into closed sets are matchings.
 ## References
 
 * [B. Ganter, T. Hanika, J. Hirth, *Scaling Dimension*][ganter2023]
+* [J. Hirth, *Conceptual Data Scaling in Machine Learning*][hirth2024]
 -/
 
 @[expose] public section
