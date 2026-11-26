@@ -310,6 +310,19 @@ example {α : Type*} {p : Set α → Prop} [IsClosureSystem p]
     (fun z z' h h' ↦ absurd (htot z z') (not_or.2 ⟨h, h'⟩))
     (fun z z' h h' ↦ absurd (htot z z') (not_or.2 ⟨h, h'⟩))
 
+/-- Replacing an intersection-preserving bijection on a block gives another one. -/
+example {α β : Type*} {p : Set α → Prop} {q : Set β → Prop} [IsClosureSystem p]
+    {ψ : ProperClosed p ≃ ProperClosed q} {ℋ : Set (ProperClosed p)} {θ : ℋ → ProperClosed q}
+    (h : IsReplacement ψ ℋ θ) (hψ : IsInterEquiv ψ) (hℋ : IsBlock ℋ) :
+    IsInterEquiv h.replaceEquiv :=
+  h.isInterEquiv_replaceEquiv hψ hℋ
+
+/-- An inclusion-preserving bijection of the proper closed sets is intersection-preserving. -/
+example {p : Set (Fin 3) → Prop} [IsClosureSystem p] (ψ : Equiv.Perm (ProperClosed p))
+    (h : ∀ A A' : ProperClosed p, (ψ A : Set (Fin 3)) ⊆ ψ A' ↔ (A : Set (Fin 3)) ⊆ A') :
+    IsInterEquiv ψ :=
+  IsInterEquiv.of_subset_iff h
+
 /-! ### Ladders -/
 
 /-- The lattice of all closure systems on `ℕ` is not join-semidistributive. -/
