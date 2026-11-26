@@ -395,4 +395,26 @@ example : HasRealizer (Concept (Fin 4) (Fin 4) (· ≤ ·)) (Fin 1) :=
   hasRealizer_concept_iff.2 ⟨fun _ ↦ (· ≤ ·), fun _ a b a' b' h h' ↦ (le_total a a').elim
     (fun h₁ ↦ .inl (h₁.trans h')) (fun h₁ ↦ .inr (h₁.trans h)), fun _ _ ↦ by simp⟩
 
+/-! ### Closure systems determined by their closure subsystems -/
+
+/-- Without decomposable blocks, the lattice of closure subsystems determines the closed sets. -/
+example {p : Set (Fin 4) → Prop} {q : Set (Fin 5) → Prop} [IsClosureSystem p] [IsClosureSystem q]
+    (hp : ∀ ℋ : Set (ProperClosed p), IsBlock ℋ → ¬IsDecomposable ℋ)
+    (e : ClosureSubsystem p ≃o ClosureSubsystem q) :
+    Nonempty ({A // p A} ≃o {B // q B}) :=
+  ClosureSubsystem.nonempty_closed_orderIso_of_not_isDecomposable hp e
+
+/-- A bijection reversing an inclusion yields a decomposable block. -/
+example {p : Set (Fin 4) → Prop} {q : Set ℕ → Prop} [IsClosureSystem p] [IsClosureSystem q]
+    {φ : ProperClosed p ≃ ProperClosed q} (h : IsInterEquiv φ) {A B : ProperClosed p}
+    (hAB : (A : Set (Fin 4)) ⊆ B) (hφ : ¬(φ A : Set ℕ) ⊆ φ B) :
+    ∃ ℋ : Set (ProperClosed p), IsBlock ℋ ∧ IsDecomposable ℋ :=
+  h.exists_isBlock_isDecomposable hAB hφ
+
+/-- The sets connected with an inverted pair form a block, without any finiteness. -/
+example {α β : Type*} {p : Set α → Prop} {q : Set β → Prop} [IsClosureSystem p]
+    {φ : ProperClosed p ≃ ProperClosed q} (h : IsInterEquiv φ) {a b : ProperClosed p}
+    (hab : IsInverted φ a b) : IsBlock (invertedComponent φ a) :=
+  isBlock_invertedComponent h (.inl hab)
+
 end FCATest.Structure
