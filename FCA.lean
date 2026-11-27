@@ -33,6 +33,7 @@ public import FCA.Order.ClosureSubsystem.Ordinal
 public import FCA.Order.ClosureSubsystem.Reconstruction
 public import FCA.Order.ClosureSubsystem.Replace
 public import FCA.Order.ClosureSubsystem.Determined
+public import FCA.Order.ClosureSubsystem.Flip
 public import FCA.Order.ClosureSubsystem.Structure
 public import FCA.Order.ClosureSubsystem.Swap
 public import FCA.Order.ClosureSubsystem.Truncation

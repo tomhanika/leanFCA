@@ -417,4 +417,27 @@ example {α β : Type*} {p : Set α → Prop} {q : Set β → Prop} [IsClosureSy
     (hab : IsInverted φ a b) : IsBlock (invertedComponent φ a) :=
   isBlock_invertedComponent h (.inl hab)
 
+/-- A decomposable block yields a bijection preserving intersections but not inclusion. -/
+example {p : Set (Fin 4) → Prop} [IsClosureSystem p] {ℋ : Set (ProperClosed p)}
+    (hℋ : IsBlock ℋ) (hd : IsDecomposable ℋ) :
+    ∃ (q : Set (Option (ProperClosed p)) → Prop) (_ : IsClosureSystem q)
+      (φ : ProperClosed p ≃ ProperClosed q), IsInterEquiv φ ∧
+      ∃ A B : ProperClosed p, (A : Set (Fin 4)) ⊆ B ∧
+        ¬(φ A : Set (Option (ProperClosed p))) ⊆ φ B :=
+  hℋ.exists_isInterEquiv_not_subset hd
+
+/-- Strict determination is equivalent to the absence of decomposable blocks. -/
+example {p : Set (Fin 4) → Prop} [IsClosureSystem p]
+    (H : ∀ (β : Type) (q : Set β → Prop) [IsClosureSystem q]
+      (φ : ProperClosed p ≃ ProperClosed q), IsInterEquiv φ →
+      ∀ A B : ProperClosed p, (φ A : Set β) ⊆ φ B ↔ (A : Set (Fin 4)) ⊆ B)
+    {ℋ : Set (ProperClosed p)} (hℋ : IsBlock ℋ) : ¬IsDecomposable ℋ :=
+  forall_isBlock_not_isDecomposable_iff.2 H ℋ hℋ
+
+/-- Flipping a block gives an intersection order, without any finiteness. -/
+example {α : Type*} {p : Set α → Prop} {ℋ : Set (ProperClosed p)} {t : ProperClosed p}
+    (hℋ : IsBlock ℋ) (ht : ∀ u ∈ ℋ, (u : Set α) ⊆ t ∨ (t : Set α) ⊆ u) :
+    IsInterOrder (flipRel ℋ t) :=
+  hℋ.isInterOrder_flipRel ht
+
 end FCATest.Structure
